@@ -66,6 +66,7 @@ const logout = async () => {
         <NuxtLink to="/admin/artists/artists" class="admin-nav-link" @click="closeNav">Artists</NuxtLink>
         <NuxtLink to="/admin/collections/collections" class="admin-nav-link" @click="closeNav">Collections</NuxtLink>
         <NuxtLink to="/admin/coverImages" class="admin-nav-link" @click="closeNav">Cover images</NuxtLink>
+        <NuxtLink to="/admin/event-images" class="admin-nav-link" @click="closeNav">Event Images</NuxtLink>
         <NuxtLink to="/admin/settings" class="admin-nav-link" @click="closeNav">Settings</NuxtLink>
       </nav>
 

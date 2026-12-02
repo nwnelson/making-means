@@ -1,121 +1,132 @@
 <script lang="ts" setup>
+import audiencePhoto from "~/assets/images/impact-audience.jpg";
+import exhibitionPhoto from "~/assets/images/impact-exhibition.jpg";
+import panelPhoto from "~/assets/images/impact-panel.jpg";
+
 definePageMeta({ layout: false });
 
 useHead({
   bodyAttrs: { class: "impact-route" },
   link: [
-    { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
     {
       rel: "stylesheet",
-      href: "https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap",
+      href: "https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Lato:wght@700;900&family=Poppins&display=swap",
     },
   ],
 });
 
+const description =
+  "See how Making Means artwork sales supported an evening of art talks and an exhibition at The Oasis in Bulawayo.";
+
 useSeoMeta({
   title: "Impact",
-  description:
-    "Learn how Making Means supports young creatives in Bulawayo through art, entrepreneurship, and meaningful exchange.",
+  description,
   ogTitle: "Impact | Making Means",
-  ogDescription:
-    "Learn how Making Means supports young creatives in Bulawayo through art, entrepreneurship, and meaningful exchange.",
+  ogDescription: description,
 });
+
+const fundingSteps = [
+  {
+    title: "Artwork contributed",
+    description: "Zimbabwean artists living abroad contributed original artwork to the online exhibition and sale.",
+  },
+  {
+    title: "Artwork sold",
+    description: "Artwork sales generated funds for the project.",
+  },
+  {
+    title: "Funds transferred",
+    description: "Funds were transferred to The Oasis to support the event.",
+  },
+  {
+    title: "Collaboration made possible",
+    description: "The Oasis hosted an evening of art talks and an exhibition on 27 November 2026.",
+  },
+];
+
+const financialSummary = [
+  { label: "Total artwork sales proceeds", value: "$400" },
+  { label: "Funds transferred to The Oasis", value: "$400" },
+  { label: "Artworks sold", value: "1" },
+  { label: "Date of transfer", value: "5/11/26" },
+];
 </script>
 
 <template>
-  <main class="impact-page">
-    <div class="impact-content" tabindex="0" role="region" aria-label="Impact information">
-      <div class="impact-opening">
-        <section class="impact-intro">
-          <h1>Impact</h1>
-          <p>
-            <strong>Making Means</strong> is about more than selling artwork. It is
-            about creating meaningful exchanges between Zimbabwean artists living
-            abroad and creative communities at home.
-          </p>
-        </section>
+  <div class="impact-scroll" tabindex="0" role="region" aria-label="Impact page">
+    <main class="impact-page">
+      <h1>Impact</h1>
 
-        <section class="impact-details" aria-label="2026 impact project">
-          <article>
-            <h2>2026 Pilot Project</h2>
-            <p>
-              100% of artwork sale proceeds from the exhibition will support an
-              art workshop and exhibition in Bulawayo, hosted
-              by The Oasis Bulawayo on November 27, 2026. These funds will make
-              possible: materials, facilitators, technical support, and refreshments. The artworks
-              help make the event possible.
-            </p>
-          </article>
-
-          <article>
-            <h2>Sharing More Than Resources</h2>
-            <p>
-              The artists participating in this online exhibition will
-              also join the local event virtually, leading workshops based on
-              their own experiences as practicing artists. In this way, Making Means creates an exchange that goes beyond
-              financial support:
-              participating artists share their skills, knowledge, and
-              experiences with the next generation of Zimbabwean creatives at
-              home.
-            </p>
-          </article>
-        </section>
-      </div>
-
-      <div class="impact-followup">
-        <section class="impact-transparency" aria-labelledby="transparency-title">
-          <h2 id="transparency-title">Financial Transparency</h2>
-          <div class="transparency-copy">
-            <p>
-              Making Means is an independently coordinated pilot project. Because The Oasis is
-              based in Zimbabwe, payments for artwork purchases are temporarily received
-              and held in the project coordinator's account before being transferred to The
-              Oasis Bulawayo.
-            </p>
-            <p>
-              100% of the artwork sale proceeds are designated for The Oasis. No artwork sale
-              proceeds are retained by the project coordinator for personal profit.
-            </p>
-            <p>
-              This page will be updated throughout the project with information about how
-              funds are transferred and used, so that buyers and supporters can follow the
-              impact of their purchases.
-            </p>
+      <div class="impact-story">
+        <section class="story-row" aria-labelledby="artwork-to-impact">
+          <div class="opening-copy">
+            <h2 id="artwork-to-impact">From Artwork To Impact</h2>
+            <p>The 2026 Making Means pilot project explored how artwork created by Zimbabwean artists living abroad could generate resources for creative opportunities at home.</p>
+            <p>Through an online exhibition and sale, funds were raised to support a collaborative event at The Oasis in Bulawayo, Zimbabwe.</p>
+            <p>On 27 November 2026, The Oasis hosted an evening of art talks and an exhibition, bringing the project into a shared space for artistic expression and exchange.</p>
+            <p>This page documents the journey from artwork sales to the event they helped make possible.</p>
           </div>
-          <ol class="funding-flow" aria-label="How artwork proceeds are used">
-            <li>Artwork purchase</li>
-            <li>Funds temporarily held by project coordinator</li>
-            <li>Transfer to The Oasis Bulawayo</li>
-            <li>Art workshop &amp; exhibition</li>
-          </ol>
+          <figure>
+            <img :src="audiencePhoto" width="848" height="565" alt="A speaker addresses a seated audience at The Oasis">
+            <figcaption>Event photography by Juju Abadia Fotos</figcaption>
+          </figure>
         </section>
 
-        <section class="impact-next">
-          <h2>What Happens Next?</h2>
-          <p>
-            Check back after November 27 to see the event in action, how the funds
-            from the exhibition were used, and the impact of the collaboration on
-            young creatives in Bulawayo.
-          </p>
+        <section class="story-row exchange" aria-labelledby="creative-exchange">
+          <div>
+            <h2 id="creative-exchange">From artwork sales to creative exchange</h2>
+            <p>The Making Means model connects Zimbabwean artists living abroad with creative communities at home. Through the contribution and sale of artwork, resources are generated to support collaborative creative initiatives in Zimbabwe.</p>
+            <p>The 2026 pilot project put this model into practice through a partnership with The Oasis in Bulawayo.</p>
+            <dl class="funding-steps">
+              <div v-for="step in fundingSteps" :key="step.title">
+                <dt>{{ step.title }}</dt>
+                <dd>{{ step.description }}</dd>
+              </div>
+            </dl>
+          </div>
+          <figure>
+            <img :src="exhibitionPhoto" width="791" height="568" alt="Visitors look at artworks on display beside a staircase" loading="lazy">
+            <figcaption>Event photography by Juju Abadia Fotos</figcaption>
+          </figure>
+        </section>
+
+        <section class="story-row funds" aria-labelledby="where-funds-went">
+          <div>
+            <h2 id="where-funds-went">Where the funds went</h2>
+            <p>The following summary outlines the funds generated through the 2026 online exhibition and sale, and their transfer to The Oasis in support of the project.</p>
+          </div>
+          <figure>
+            <img :src="panelPhoto" width="781" height="277" alt="Three panelists seated in red armchairs during the art talks" loading="lazy">
+          </figure>
         </section>
       </div>
-    </div>
+
+      <section class="summary" aria-labelledby="financial-summary">
+        <h2 id="financial-summary">2026 Financial Summary</h2>
+        <dl>
+          <div v-for="item in financialSummary" :key="item.label" class="summary-item">
+            <dt>{{ item.label }}</dt>
+            <dd>{{ item.value }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="event" aria-labelledby="event-outcome">
+        <h2 id="event-outcome">What the funds made possible</h2>
+        <p>On 27 November 2026, The Oasis hosted an evening of art talks and an exhibition, bringing together artists, local creatives and the wider community.</p>
+        <ImpactEventGallery />
+      </section>
+    </main>
 
     <EntryContactStrip />
-  </main>
+  </div>
 </template>
 
 <style scoped>
 :global(body.impact-route) {
-  --mm-gold: #d8c35a;
-  --mm-green: #102117;
-  --mm-black: #101a15;
-  --mm-white: #fafaf7;
   overflow: hidden;
 }
 
-/* The header and contact strip stay in flow around one scrollable region. */
 :global(body.impact-route #__nuxt) {
   display: flex;
   flex-direction: column;
@@ -123,171 +134,182 @@ useSeoMeta({
   overflow: hidden;
 }
 
-:global(body.impact-route .entry-header) { flex: 0 0 auto; }
-
-.impact-page {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  flex-direction: column;
-  background: var(--mm-green);
-  color: var(--mm-white);
-  font-family: Lato, Arial, sans-serif;
+:global(body.impact-route .entry-header) {
+  flex: 0 0 auto;
 }
 
-.impact-content {
+.impact-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  container-type: size;
 }
 
-.impact-content:focus-visible {
-  outline: 2px solid var(--mm-gold);
+.impact-scroll:focus-visible {
+  outline: 2px solid #d4ba5b;
   outline-offset: -2px;
 }
 
-/* Reserve enough space for the next heading in the initial viewport.
-   A minimum, rather than fixed height, lets text grow on narrow screens. */
-.impact-opening {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100cqh - 6rem);
+.impact-page {
+  --impact-green: #172117;
+  --impact-gold: #d4ba5b;
+  --impact-section-gap: clamp(2.75rem, 4vw, 5rem);
+  background: var(--impact-green);
+  color: #fff;
+  font-family: Poppins, Arial, sans-serif;
+  font-size: clamp(1rem, 1.28vw, 1.625rem);
+  line-height: 1.46;
+  padding: clamp(2rem, 2.2vw, 3rem) 0 0;
 }
 
-.impact-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1.5rem, 3cqh, 2.5rem) 1.25rem;
-  text-align: center;
+.impact-page :is(h1, h2, p, figure, dl, dd) {
+  margin: 0;
 }
 
-.impact-page h1,
-.impact-page h2,
-.impact-page p { margin: 0; }
-
-.impact-intro h1 {
-  color: var(--mm-gold);
-  font-size: clamp(3rem, min(4.4vw, 10cqh), 5rem);
+.impact-page h1 {
+  margin-bottom: clamp(2.5rem, 3vw, 4rem);
+  color: var(--impact-gold);
+  font-size: clamp(2.75rem, 4.2vw, 5.25rem);
   font-weight: 400;
-  letter-spacing: 0.22em;
   line-height: 1;
+  letter-spacing: 0.22em;
+  text-align: center;
   text-indent: 0.22em;
   text-transform: uppercase;
 }
 
-.impact-intro p {
-  max-width: 70ch;
-  margin-top: 1.25rem;
-  font-size: clamp(1.1rem, min(1.5vw, 3.5cqh), 1.6rem);
-  font-weight: 700;
-  line-height: 1.45;
+.impact-page h2 {
+  margin-bottom: 0.7em;
+  font-family: Lato, Arial, sans-serif;
+  font-size: clamp(1.5rem, 1.85vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.16;
 }
 
-.impact-intro strong { color: var(--mm-gold); font-weight: 900; }
+.impact-story {
+  width: min(86%, 108rem);
+  margin-inline: auto;
+}
 
-.impact-details {
+.story-row {
   display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-  gap: clamp(2rem, 8vw, 10rem);
-  padding: clamp(1.5rem, 3cqh, 3rem) clamp(1.25rem, 4vw, 5rem);
-  background: var(--mm-gold);
-  color: var(--mm-black);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.075fr);
+  gap: clamp(1.5rem, 3vw, 3.75rem);
+  align-items: start;
 }
 
-.impact-details h2,
-.impact-next h2 {
-  font-size: clamp(1.75rem, min(2.5vw, 6cqh), 3rem);
+.story-row + .story-row {
+  margin-top: var(--impact-section-gap);
+}
+
+.story-row p + p,
+.impact-page .funding-steps {
+  margin-top: 1.5em;
+}
+
+.story-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-row figcaption {
+  margin-top: 0.75em;
+  font-size: 0.72em;
+}
+
+.story-row figcaption,
+.opening-copy p:nth-of-type(odd),
+.funding-steps dd,
+.funds p,
+.event p {
+  color: var(--impact-gold);
+}
+
+.exchange figure {
+  grid-area: 1 / 1;
+}
+
+.funding-steps dt {
+  color: #fff;
+  font-family: Lato, Arial, sans-serif;
   font-weight: 900;
-  line-height: 1.15;
+  text-transform: uppercase;
 }
 
-.impact-details h2 { margin-bottom: 1.75rem; }
-.impact-details p {
-  font-size: clamp(1.1rem, min(1.5vw, 3.5cqh), 1.65rem);
-  line-height: 1.4;
-  text-align: justify;
+.funding-steps div + div {
+  margin-top: 0.15em;
 }
 
-.impact-followup {
-  display: flex;
-  flex-direction: column;
-  min-height: 100cqh;
+.funds > div {
+  align-self: center;
 }
 
-.impact-transparency {
-  flex: 1;
-  padding: 1.75rem clamp(1.25rem, 4vw, 5rem) 2.5rem;
+.funds h2 {
+  text-transform: uppercase;
+}
+
+.summary,
+.event {
+  padding-inline: 1rem;
   text-align: center;
 }
 
-.impact-transparency h2 {
-  color: var(--mm-gold);
-  font-size: clamp(1.6rem, 2.2vw, 2.4rem);
-  font-weight: 900;
-  line-height: 1.2;
+.summary,
+.event {
+  margin-top: var(--impact-section-gap);
 }
 
-.transparency-copy {
-  max-width: 65ch;
-  margin: 2rem auto 0;
-  font-size: clamp(1.1rem, min(1.5vw, 3.5cqh), 1.65rem);
-  line-height: 1.45;
+.summary dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.3vw, 4rem) clamp(0.75rem, 2vw, 2.5rem);
+  box-sizing: border-box;
+  width: min(100%, 57vw, 71rem);
+  margin: clamp(1.5rem, 2vw, 2.5rem) auto 0;
+  padding: clamp(1rem, 2vw, 2.5rem);
+  background: #fff;
+  color: var(--impact-green);
 }
 
-.funding-flow {
+.summary-item {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem;
-  margin: 2.5rem 0 0;
-  padding: 0;
-  color: var(--mm-gold);
-  font-size: clamp(1rem, 1.4vw, 1.5rem);
-  font-weight: 900;
-  list-style: none;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.45em;
 }
 
-.funding-flow li + li::before { content: "→"; margin-right: 0.35rem; }
-
-.impact-next {
-  padding: 1.5rem clamp(1.25rem, 10vw, 12rem) 2.25rem;
-  background: var(--mm-gold);
-  color: var(--mm-black);
-  text-align: center;
+.summary dd {
+  color: #8c7120;
+  font-family: Caveat, cursive;
+  font-size: clamp(3rem, 8vw, 10rem);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
 }
 
-.impact-next p {
-  max-width: 75ch;
-  margin: 1.75rem auto 0;
-  font-size: clamp(1.1rem, min(1.5vw, 3.5cqh), 1.65rem);
-  line-height: 1.45;
+.event {
+  padding-bottom: clamp(2.5rem, 6.5vw, 8rem);
 }
 
-.impact-page :deep(.entry-contact) {
-  flex: 0 0 auto;
-  min-height: 5.75rem;
-  padding-block: 1rem;
+.event p {
+  max-width: 62ch;
+  margin-inline: auto;
 }
 
 @media (max-width: 800px) {
-  .impact-details { grid-template-columns: 1fr; gap: 2rem; }
-  .impact-details h2 { margin-bottom: 1rem; }
-  .impact-details p { text-align: left; }
-  .funding-flow { flex-direction: column; gap: 0.75rem; }
-  .funding-flow li + li::before { content: "↓"; display: block; margin: 0 0 0.75rem; }
-  .impact-page :deep(.entry-contact) {
-    grid-template-columns: 1fr 1fr auto;
-    gap: 0.75rem;
-    min-height: 0;
-    padding: 0.75rem 1rem;
+  .impact-story {
+    width: calc(100% - 2.5rem);
   }
-  .impact-page :deep(.entry-contact h2),
-  .impact-page :deep(.entry-contact p),
-  .impact-page :deep(.entry-contact a) { font-size: clamp(0.65rem, 2.5vw, 1rem); overflow-wrap: anywhere; }
-  .impact-page :deep(.entry-instagram svg) { width: 2rem; height: 2rem; }
+
+  .story-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exchange figure {
+    grid-area: auto;
+  }
+
+  .summary dl {
+    width: min(100%, 40rem);
+  }
 }
 </style>

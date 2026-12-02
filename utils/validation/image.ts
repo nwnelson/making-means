@@ -1,6 +1,6 @@
 import type { UploadInput } from "~~/server/services/storage.service";
 
-export function getImageValidationMessage(file?: UploadInput | null) {
+export function getImageValidationMessage(file?: Pick<UploadInput, "contentType" | "size"> | null) {
   if (!file) return "Please select an image.";
 
   const type = file.contentType;
