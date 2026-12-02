@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
     contentType: type.mime,
   };
 
-  const validationMessage = getImageValidationMessage(upload);
+  const validationMessage = getImageValidationMessage(upload, { enforceSizeLimit: false });
   if (validationMessage) {
     throw createError({ statusCode: 400, statusMessage: validationMessage });
   }

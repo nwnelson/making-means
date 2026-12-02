@@ -1,6 +1,9 @@
 import type { UploadInput } from "~~/server/services/storage.service";
 
-export function getImageValidationMessage(file?: Pick<UploadInput, "contentType" | "size"> | null) {
+export function getImageValidationMessage(
+  file?: Pick<UploadInput, "contentType" | "size"> | null,
+  { enforceSizeLimit = true } = {},
+) {
   if (!file) return "Please select an image.";
 
   const type = file.contentType;
@@ -13,7 +16,7 @@ export function getImageValidationMessage(file?: Pick<UploadInput, "contentType"
 
   // Check file size
   const maxSizeInBytes = 5 * 1024 * 1024; // 5MB
-  if (file?.size && file.size > maxSizeInBytes) {
+  if (enforceSizeLimit && file.size && file.size > maxSizeInBytes) {
     return "Image is too large. The maximum file size is 5 MB.";
   }
 

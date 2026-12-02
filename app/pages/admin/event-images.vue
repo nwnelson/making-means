@@ -32,7 +32,7 @@ async function uploadImages() {
       const validationMessage = getImageValidationMessage({
         size: file.size,
         contentType: file.type,
-      });
+      }, { enforceSizeLimit: false });
 
       if (validationMessage) {
         errors.push(`${file.name}: ${validationMessage}`);
@@ -76,7 +76,7 @@ async function uploadImages() {
           :disabled="uploading"
           @change="selectFiles"
         >
-        <p id="event-image-formats">JPEG, PNG, GIF, or WebP, up to 5 MB per image. Uploading publishes the images immediately.</p>
+        <p id="event-image-formats">JPEG, PNG, GIF, or WebP. Uploading publishes the images immediately.</p>
         <p v-if="selectedFiles.length">{{ selectedFiles.length }} ready to upload</p>
         <Button type="submit" :disabled="uploading || !selectedFiles.length">
           {{ uploading ? "Uploading…" : "Upload images" }}
