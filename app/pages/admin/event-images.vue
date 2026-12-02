@@ -7,6 +7,9 @@ useSeoMeta({ title: "Event Images", robots: "noindex, nofollow" });
 const { data: images, status, refresh } = await useFetch("/api/event-images");
 const selectedFiles = shallowRef<File[]>([]);
 const uploading = ref(false);
+const deletingId = ref<string | null>(null);
+const deletionMessage = ref("");
+const deletionError = ref("");
 const message = ref("");
 const failures = ref<string[]>([]);
 
@@ -19,7 +22,7 @@ function selectFiles(event: Event) {
 }
 
 async function uploadImages() {
-  if (uploading.value || !selectedFiles.value.length) return;
+  if (uploading.value || deletingId.value || !selectedFiles.value.length) return;
 
   uploading.value = true;
   message.value = "";
@@ -54,8 +57,29 @@ async function uploadImages() {
     selectedFiles.value = failedFiles;
     failures.value = errors;
     message.value = uploaded ? `Uploaded ${uploaded} ${uploaded === 1 ? "image" : "images"}.` : "";
-    uploading.value = false;
     if (uploaded) await refresh();
+    uploading.value = false;
+  }
+}
+
+async function deleteImage(image: { id: string; name: string }) {
+  if (uploading.value || deletingId.value) return;
+  if (!window.confirm("Permanently delete this photo from the Impact gallery?")) return;
+
+  deletingId.value = image.id;
+  deletionMessage.value = "";
+  deletionError.value = "";
+  try {
+    await $fetch("/api/admin/event-images", {
+      method: "DELETE",
+      body: { name: image.name },
+    });
+    images.value = images.value?.filter(({ id }) => id !== image.id);
+    deletionMessage.value = "Event photo deleted.";
+  } catch {
+    deletionError.value = "Could not delete the event photo. Please try again.";
+  } finally {
+    deletingId.value = null;
   }
 }
 </script>
@@ -78,7 +102,7 @@ async function uploadImages() {
         >
         <p id="event-image-formats">JPEG, PNG, GIF, or WebP. Uploading publishes the images immediately.</p>
         <p v-if="selectedFiles.length">{{ selectedFiles.length }} ready to upload</p>
-        <Button type="submit" :disabled="uploading || !selectedFiles.length">
+        <Button type="submit" :disabled="uploading || !!deletingId || !selectedFiles.length">
           {{ uploading ? "Uploading…" : "Upload images" }}
         </Button>
         <p v-if="message" role="status">{{ message }}</p>
@@ -88,12 +112,26 @@ async function uploadImages() {
       </form>
     </AdminPanel>
 
+    <p v-if="deletionMessage" role="status">{{ deletionMessage }}</p>
+    <p v-if="deletionError" role="alert">{{ deletionError }}</p>
     <p v-if="status === 'pending'" role="status">Loading event images…</p>
     <AdminEmptyState v-else-if="status === 'error'" title="Event images could not be loaded" message="Refresh the page to try again." />
     <AdminEmptyState v-else-if="!images?.length" title="No event images yet" message="Uploaded images will appear here." />
     <div v-else class="admin-cards">
       <article v-for="(image, index) in images" :key="image.id" class="admin-card">
         <img :src="image.url" :alt="`Event photo ${index + 1}`" class="admin-card__image" loading="lazy">
+        <div class="admin-card__body">
+          <div class="admin-card__actions">
+            <Button
+              variant="danger"
+              :disabled="uploading || !!deletingId"
+              :aria-label="`Delete event photo ${index + 1}`"
+              @click="deleteImage(image)"
+            >
+              {{ deletingId === image.id ? "Deleting…" : "Delete" }}
+            </Button>
+          </div>
+        </div>
       </article>
     </div>
   </div>
